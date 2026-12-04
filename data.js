@@ -72,7 +72,6 @@ const COMBATTANTS = [
   { id: "cody",    prenom: "Cody",    nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m70", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/cody.webp" },
   { id: "maxence", prenom: "Maxence", nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m88", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/maxence.webp" },
   { id: "chaine",  prenom: "Chaïne",  nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/chaine.webp" },
-  { id: "tristan", prenom: "Tristan", nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "" },
   { id: "alexis",  prenom: "Alexis",  nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/alexis.webp" },
   { id: "nolan",   prenom: "Nolan",   nom: "", surnom: "", discipline: "", categorie: "-64 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/nolan.webp" },
   { id: "noah",    prenom: "Noah",    nom: "", surnom: "", discipline: "", categorie: "-85 kg", taille: "1m78", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/noah.webp" },
@@ -99,7 +98,7 @@ const ACTUS = [
   { categorie: "Annonces",    titre: "Deux combats pour le titre à GCS1", texte: "Edis vs Raphaël et Cody vs Maxence : les deux premières ceintures de l'histoire du club seront en jeu.", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/gcs1-two-title-fights.webp" },
   { categorie: "Title fight", titre: "Edis vs Raphaël, le main event", texte: "", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/affiche-edis-raphael.webp" },
   { categorie: "Title fight", titre: "Cody vs Maxence chez les poids légers", texte: "", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/affiche-cody-maxence.webp" },
-  { categorie: "Combattants", titre: "Les 9 combattants de la première édition", texte: "", date: "Cette semaine", lien: "combattants.html", image: "" },
+  { categorie: "Combattants", titre: "Les 8 combattants de la première édition", texte: "", date: "Cette semaine", lien: "combattants.html", image: "" },
   { categorie: "Disciplines", titre: "Boxe anglaise, striking, muay thaï, grappling : les règles", texte: "", date: "Cette semaine", lien: "disciplines.html", image: "" },
   { categorie: "Le club",     titre: "Rendez-vous dans la salle de sport du bâtiment", texte: "", date: "Bientôt", lien: "club.html#entrainements", image: "" },
 ];

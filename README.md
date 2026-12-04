@@ -10,7 +10,7 @@ La fight card, les combattants, le classement, les disciplines et toutes les inf
 <p>
 <a href="https://titangp1.github.io/GCS1/"><img src="https://img.shields.io/badge/Voir_le_site-d20a0a?style=flat-square&logo=githubpages&logoColor=white" alt="Voir le site"></a>
 <img src="https://img.shields.io/badge/version-1.0.0-111111?style=flat-square" alt="Version 1.0.0">
-<img src="https://img.shields.io/badge/combattants-9-111111?style=flat-square" alt="9 combattants">
+<img src="https://img.shields.io/badge/combattants-8-111111?style=flat-square" alt="8 combattants">
 <img src="https://img.shields.io/badge/title_fights-2-f5c518?style=flat-square" alt="2 combats pour le titre">
 <img src="https://img.shields.io/badge/HTML_·_CSS_·_JavaScript-111111?style=flat-square&logo=javascript&logoColor=white" alt="HTML, CSS, JavaScript">
 <img src="https://img.shields.io/badge/projet-%C3%A9tudiant-555555?style=flat-square" alt="Projet étudiant">
@@ -69,7 +69,6 @@ La fight card, les combattants, le classement, les disciplines et toutes les inf
 | Cody | -71 kg | 1m70 |
 | Chaïne | -71 kg | 1m80 |
 | Maxence | -80 kg | 1m88 |
-| Tristan | -80 kg | 1m80 |
 | Alexis | -80 kg | 1m80 |
 | Noah | -85 kg | 1m78 |
 
@@ -126,10 +125,10 @@ Tout le contenu est dans un seul fichier : [`data.js`](data.js). Les pages se me
 | Le planning des entraînements | `ENTRAINEMENTS` |
 | Le tableau du tournoi (combattants des quarts, vainqueurs) | `TABLEAU` |
 
-Les photos vont dans le dossier [`photos/`](photos). Exemple pour ajouter la photo de Tristan :
+Les photos vont dans le dossier [`photos/`](photos). Exemple pour changer la photo de Noah :
 
 ```js
-{ id: "tristan", prenom: "Tristan", ..., photo: "photos/tristan.webp" },
+{ id: "noah", prenom: "Noah", ..., photo: "photos/noah.webp" },
 ```
 
 Chaque push sur `main` met à jour le site en ligne (GitHub Pages) en une à deux minutes.
@@ -169,6 +168,6 @@ HTML, CSS et JavaScript, sans framework ni dépendance. Le menu et le pied de pa
 ## Crédits
 
 - **Site** : Titan_gp1.
-- **Combattants** : Chaïne, Tristan, Maxence, Raphaël, Cody, Nolan, Alexis, Noah et Edis.
+- **Combattants** : Chaïne, Maxence, Raphaël, Cody, Nolan, Alexis, Noah et Edis.
 - **Organisation** : la classe, en partenariat avec le BDE.
 - **Polices** : [Barlow Condensed](https://fonts.google.com/specimen/Barlow+Condensed) et [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans) (Google Fonts).
