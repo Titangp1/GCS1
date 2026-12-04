@@ -59,7 +59,10 @@
         { label: "Fight card", href: "evenement.html#fightcard" },
         { label: "Infos pratiques", href: "evenement.html#infos" },
       ] },
-      { label: "Classement", href: "classement.html", page: "classement" },
+      { label: "Classement", href: "classement.html", page: "classement", sub: [
+        { label: "Tableau du tournoi", href: "classement.html#tableau" },
+        { label: "Classements", href: "classement.html#classements" },
+      ] },
       { label: "Combattants", href: "combattants.html", page: "combattants", sub: [
         { label: "Tous les combattants", href: "combattants.html#roster" },
         { label: "Classement", href: "classement.html" },
@@ -649,8 +652,70 @@
     ].map(([ic, t, big, p], i) => `<div class="info" data-anim="fade-up" style="--d:${i * 0.1}s">${icon(ic, "info__ic")}<div class="t-tag">${t}</div><div class="big">${esc(big)}</div><p>${p}</p></div>`).join("");
   };
 
+
+  /* ---------- TABLEAU DU TOURNOI ---------- */
+  function renderBracket(el) {
+    if (!el || typeof TABLEAU === "undefined") return;
+    const M = Object.fromEntries(TABLEAU.matchs.map((m) => [m.id, m]));
+    const winner = (m) => (m && m.vainqueur ? byId(m.vainqueur) : null);
+    const loser = (m) => { const [a, b] = players(m); return m && m.vainqueur && a.f && b.f ? (a.f.id === m.vainqueur ? b.f : a.f) : null; };
+    function players(m) {
+      if (!m.de) return [{ f: byId(m.rouge), lbl: "À définir" }, { f: byId(m.bleu), lbl: "À définir" }];
+      return m.de.map((src) => ({ f: m.perdants ? loser(M[src]) : winner(M[src]), lbl: `${m.perdants ? "P" : "V"} ${src}` }));
+    }
+    const TOUR = { quart: "Quart de finale", demi: "Demi-finale", finale: "Finale", bronze: "Petite finale" };
+    const pill = (m) => {
+      if (!m) return "";
+      const [a, b] = players(m), w = m.vainqueur;
+      const side = (p) => `<span class="${p.f && w === p.f.id ? "is-win" : p.f && w ? "is-lose" : ""}">${p.f ? esc(p.f.prenom) : esc(p.lbl)}</span>`;
+      const known = a.f && b.f;
+      const tip = `${TOUR[m.tour] || ""} · ${a.f ? fullName(a.f) : a.lbl} vs ${b.f ? fullName(b.f) : b.lbl}`;
+      return `
+        <div class="br-m br-m--${m.tour} ${m.cote ? "br-m--" + m.cote : ""} ${w ? "is-done" : ""}" title="${esc(tip)}">
+          ${known ? `<span class="br-m__av">${photo(a.f)}</span>` : ""}
+          <span class="br-m__txt"><b>${esc(m.id)}</b><small>${side(a)} <i>v</i> ${side(b)}</small></span>
+          ${known ? `<span class="br-m__av">${photo(b.f)}</span>` : ""}
+        </div>`;
+    };
+    const by = (tour, cote) => TABLEAU.matchs.filter((m) => m.tour === tour && m.cote === cote);
+    const side = (cote) => {
+      const q = by("quart", cote), d = by("demi", cote);
+      const pairs = []; for (let i = 0; i < q.length; i += 2) pairs.push(q.slice(i, i + 2));
+      return `
+        <div class="br-side br-side--${cote}">
+          <div class="br-col br-col--qf">${pairs.map((p) => `<div class="br-pair">${p.map(pill).join("")}</div>`).join("")}</div>
+          <div class="br-col br-col--sf">${d.map((m) => `<div class="br-one">${pill(m)}</div>`).join("")}</div>
+        </div>`;
+    };
+    const fin = TABLEAU.matchs.find((m) => m.tour === "finale"), bronze = TABLEAU.matchs.find((m) => m.tour === "bronze");
+    const champ = winner(fin);
+    el.innerHTML = `
+      <div class="br-scroll">
+        <div class="br">
+          <div class="br-heads"><span>Quarts</span><span>Demies</span><span>Finale</span><span>Demies</span><span>Quarts</span></div>
+          <div class="br-path br-path--l">${esc(TABLEAU.cotes.gauche)}</div>
+          <div class="br-path br-path--r">${esc(TABLEAU.cotes.droite)}</div>
+          <div class="br-body">
+            ${side("gauche")}
+            <div class="br-center">
+              <div class="br-trophy">
+                ${champ ? `<div class="br-champ">${photo(champ)}</div>` : `<div class="br-belt">${icon("shield")}</div>`}
+                <div class="logo">${logo()}</div>
+                <small>${champ ? `Vainqueur : ${esc(fullName(champ))}` : esc(TABLEAU.titre)}</small>
+              </div>
+              <div class="br-final">${pill(fin)}</div>
+              <div class="br-bronze">${pill(bronze)}</div>
+            </div>
+            ${side("droite")}
+          </div>
+        </div>
+      </div>`;
+  }
+
   /* ---------- CLASSEMENT ---------- */
   pages.classement = () => {
+    renderBracket($("#bracket"));
+    if ($("#br-title") && typeof TABLEAU !== "undefined") { $("#br-title").textContent = TABLEAU.titre; $("#br-sub").textContent = TABLEAU.sousTitre; }
     const kg = (c) => parseInt(String(c).replace(/\D/g, "")) || 999;
     const cats = [...new Set(COMBATTANTS.map((f) => f.categorie).filter(Boolean))].sort((a, b) => kg(a) - kg(b));
     const divisions = [

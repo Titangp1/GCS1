@@ -81,7 +81,7 @@ La fight card, les combattants, le classement, les disciplines et toutes les inf
 | **Événement** | Le main event, la date, le lieu, le compte à rebours, la fight card complète (main card et préliminaires), les affiches et les infos pratiques. |
 | **Combattants** | Le roster complet, avec un filtre par discipline et par catégorie de poids, et une recherche. |
 | **Profil** | Une page par combattant : photo, catégorie, taille, record, taux de victoire, fiche complète et prochain combat. |
-| **Classement** | Pound for pound, par catégorie de poids et par discipline. Les titres sont vacants jusqu'à la première édition. |
+| **Classement** | Le tableau du tournoi façon Coupe du monde (quarts, demies, finale et petite finale, les vainqueurs avancent tout seuls), puis les classements pound for pound, par catégorie de poids et par discipline. |
 | **Disciplines** | Les quatre disciplines et leurs règles : ce qui est autorisé, ce qui est interdit, la durée des rounds. |
 | **Le club** | Les valeurs du club, le planning des entraînements, le règlement, la FAQ et comment s'inscrire. |
 
@@ -124,6 +124,7 @@ Tout le contenu est dans un seul fichier : [`data.js`](data.js). Les pages se me
 | Les règles d'une discipline | `DISCIPLINES` |
 | Les actus de l'accueil | `ACTUS` |
 | Le planning des entraînements | `ENTRAINEMENTS` |
+| Le tableau du tournoi (combattants des quarts, vainqueurs) | `TABLEAU` |
 
 Les photos vont dans le dossier [`photos/`](photos). Exemple pour ajouter la photo de Tristan :
 

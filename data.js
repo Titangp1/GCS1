@@ -71,11 +71,11 @@ const COMBATTANTS = [
   { id: "raphael", prenom: "Raphaël", nom: "", surnom: "", discipline: "", categorie: "-61 kg", taille: "1m74", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/raphael.webp" },
   { id: "cody",    prenom: "Cody",    nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m70", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/cody.webp" },
   { id: "maxence", prenom: "Maxence", nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m88", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/maxence.webp" },
-  { id: "chaine",  prenom: "Chaïne",  nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "" },
+  { id: "chaine",  prenom: "Chaïne",  nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/chaine.webp" },
   { id: "tristan", prenom: "Tristan", nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "" },
-  { id: "alexis",  prenom: "Alexis",  nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "" },
-  { id: "nolan",   prenom: "Nolan",   nom: "", surnom: "", discipline: "", categorie: "-64 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "" },
-  { id: "noah",    prenom: "Noah",    nom: "", surnom: "", discipline: "", categorie: "-85 kg", taille: "1m78", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "" },
+  { id: "alexis",  prenom: "Alexis",  nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/alexis.webp" },
+  { id: "nolan",   prenom: "Nolan",   nom: "", surnom: "", discipline: "", categorie: "-64 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/nolan.webp" },
+  { id: "noah",    prenom: "Noah",    nom: "", surnom: "", discipline: "", categorie: "-85 kg", taille: "1m78", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/noah.webp" },
 ];
 
 /* --- Fight card --------------------------------------------
@@ -111,3 +111,27 @@ const ENTRAINEMENTS = [
   { jour: "Mercredi", horaire: "À définir", discipline: "grappling", contenu: "Projections, contrôles & soumissions" },
   { jour: "Vendredi", horaire: "À définir", discipline: "muay-thai", contenu: "Clinch, genoux & sparring encadré" },
 ];
+
+/* --- Tableau du tournoi (page Classement) ------------------
+   Un tableau à élimination directe : quarts → demies → finale.
+   Quarts : mets l'id des combattants dans rouge / bleu (null = à définir).
+   vainqueur : id du combattant qui gagne (null tant que le combat n'a pas eu lieu).
+   Les demies, la finale et la petite finale se remplissent toutes seules
+   avec les vainqueurs (ou les perdants pour la petite finale).
+   cote : "gauche" ou "droite" (côté du tableau).
+*/
+const TABLEAU = {
+  titre: "Tournoi GCS1",
+  sousTitre: "Huit combattants, trois tours, un seul vainqueur.",
+  cotes: { gauche: "Côté rouge", droite: "Côté bleu" },
+  matchs: [
+    { id: "M1", tour: "quart", cote: "gauche", rouge: null, bleu: null, vainqueur: null },
+    { id: "M2", tour: "quart", cote: "gauche", rouge: null, bleu: null, vainqueur: null },
+    { id: "M3", tour: "quart", cote: "droite", rouge: null, bleu: null, vainqueur: null },
+    { id: "M4", tour: "quart", cote: "droite", rouge: null, bleu: null, vainqueur: null },
+    { id: "M5", tour: "demi",  cote: "gauche", de: ["M1", "M2"], vainqueur: null },
+    { id: "M6", tour: "demi",  cote: "droite", de: ["M3", "M4"], vainqueur: null },
+    { id: "M7", tour: "finale",                de: ["M5", "M6"], vainqueur: null },
+    { id: "M8", tour: "bronze",                de: ["M5", "M6"], perdants: true, vainqueur: null },
+  ],
+};
