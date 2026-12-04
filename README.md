@@ -76,7 +76,7 @@ La fight card, les combattants, le classement, les disciplines et toutes les inf
 
 | Page | Ce qu'on y trouve |
 |:--|:--|
-| **Accueil** | Grande photo des combattants, les deux combats pour le titre en face-à-face avec leur comparatif (catégorie, taille, record), les affiches officielles, le carrousel des combattants, les disciplines et les actus. |
+| **Accueil** | Grande photo des combattants, les quatre combats en face-à-face (dont les deux pour le titre) avec leur comparatif (catégorie, taille, record), les affiches officielles, le carrousel des combattants, les disciplines et les actus. |
 | **Événement** | Le main event, la date, le lieu, le compte à rebours, la fight card complète (main card et préliminaires), les affiches et les infos pratiques. |
 | **Combattants** | Le roster complet, avec un filtre par discipline et par catégorie de poids, et une recherche. |
 | **Profil** | Une page par combattant : photo, catégorie, taille, record, taux de victoire, fiche complète et prochain combat. |

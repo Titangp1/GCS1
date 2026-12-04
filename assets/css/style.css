@@ -1098,3 +1098,5 @@ body[data-hero] .hdr:not(.is-solid) .progress { opacity: 0; }
 }
 /* portraits détourés : on montre la tête et les épaules en entier */
 .lrow__img img { width: auto; height: 100%; object-fit: contain; object-position: bottom center; }
+.xhero__sub b { display: inline-flex; align-items: center; gap: 6px; }
+.xhero__belt { color: var(--gold); width: .9em; height: .9em; }

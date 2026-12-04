@@ -13,7 +13,7 @@ const EVENEMENT = {
   nom: "GCS1",
   edition: "Première édition",
   slogan: "Le club de sports de combat de la classe × BDE",
-  accroche: "Deux combats pour le titre",
+  accroche: "Quatre combats, deux ceintures",
   date: null,                         // ex : "2027-03-15T18:00"
   lieu: "Salle de sport du bâtiment",
   entree: "Gratuite pour les élèves",
@@ -95,7 +95,7 @@ const FIGHT_CARD = [
    image : "" = visuel graphique automatique
 */
 const ACTUS = [
-  { categorie: "Annonces",    titre: "Deux combats pour le titre à GCS1", texte: "Edis vs Raphaël et Cody vs Maxence : les deux premières ceintures de l'histoire du club seront en jeu.", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/gcs1-two-title-fights.webp" },
+  { categorie: "Annonces",    titre: "Quatre combats, deux ceintures à GCS1", texte: "Edis vs Raphaël et Cody vs Maxence pour les deux premières ceintures du club, plus Nolan vs Alexis et Chaïne vs Noah.", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/gcs1-two-title-fights.webp" },
   { categorie: "Title fight", titre: "Edis vs Raphaël, le main event", texte: "", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/affiche-edis-raphael.webp" },
   { categorie: "Title fight", titre: "Cody vs Maxence chez les poids légers", texte: "", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/affiche-cody-maxence.webp" },
   { categorie: "Combattants", titre: "Les 8 combattants de la première édition", texte: "", date: "Cette semaine", lien: "combattants.html", image: "" },

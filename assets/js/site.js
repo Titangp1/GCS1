@@ -394,8 +394,8 @@
     const ready = FIGHT_CARD.filter((b) => byId(b.rouge) && byId(b.bleu));
     const tbd = FIGHT_CARD.length - ready.length;
     const titles = ready.filter((b) => b.ceinture);
-    const head = titles.length ? titles : ready;
-    const nTitles = ["Zéro", "Un", "Deux", "Trois", "Quatre"][titles.length] || titles.length;
+    const NB = ["Zéro", "Un", "Deux", "Trois", "Quatre", "Cinq", "Six", "Sept", "Huit"];
+    const nb = (n) => NB[n] || String(n);
 
     /* 1. Hero plein écran */
     $("#xhero").innerHTML = `
@@ -404,8 +404,8 @@
       <div class="wrap xhero__in">
         <div class="xhero__txt">
           <div class="xhero__tags"><span class="chip chip--live">Bientôt</span><span class="xhero__pre">${esc(EVENEMENT.nom)} · ${esc(EVENEMENT.edition)}</span></div>
-          <h1 class="xhero__title">${titles.length ? `${nTitles} combat${titles.length > 1 ? "s" : ""}<br>pour le <em>titre</em>` : esc(EVENEMENT.accroche)}</h1>
-          <p class="xhero__sub">${head.map((b) => `<b>${esc(boutTitle(b))}</b>`).join('<i>·</i>')}</p>
+          <h1 class="xhero__title">${nb(FIGHT_CARD.length)} combats${titles.length ? `,<br><em>${nb(titles.length).toLowerCase()} ceinture${titles.length > 1 ? "s" : ""}</em>` : ""}</h1>
+          <p class="xhero__sub">${ready.map((b) => `<b>${b.ceinture ? icon("shield", "xhero__belt") : ""}${esc(boutTitle(b))}</b>`).join('<i>·</i>')}</p>
           <div class="xhero__actions">
             <a href="evenement.html#fightcard" class="btn btn--red">Voir la fight card</a>
             <a href="combattants.html" class="btn btn--ghost">Les combattants</a>
