@@ -58,8 +58,8 @@ La fight card, les combattants, le classement, les disciplines et toutes les inf
 |:--|:--|:--|:--|:--|
 | **Main event** | Edis | Raphaël | -61 kg | 🏆 Title fight |
 | **Co-main event** | Cody | Maxence | Poids légers | 🏆 Title fight |
-| Combat 3 | À définir | À définir | | |
-| Combat 4 | À définir | À définir | | |
+| Combat 3 | Nolan | Alexis | Poids libre | |
+| Combat 4 | Chaïne | Noah | Poids libre | |
 
 | Combattant | Catégorie | Taille |
 |:--|:--|:--|
