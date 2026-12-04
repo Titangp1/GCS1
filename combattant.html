@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Combattant | GCS1</title>
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="combattant" data-hero>
+
+  <main>
+    <section class="phero" id="phero"></section>
+
+    <section class="sec">
+      <div class="wrap two-col">
+        <div data-anim="fade-up">
+          <div class="t-prefix">Record</div>
+          <h2 class="sec__title" style="margin-bottom:28px">Statistiques</h2>
+          <div class="stats3" id="p-stats"></div>
+        </div>
+        <div data-anim="fade-up" style="--d:.15s">
+          <div class="t-prefix">Ratio</div>
+          <h2 class="sec__title" style="margin-bottom:28px">Taux de victoire</h2>
+          <div class="ring-chart" id="p-ring"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--grey">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">Fiche</div><h2 class="sec__title">Infos</h2></div>
+        </div>
+        <dl class="bio" id="p-bio" data-anim="fade-up"></dl>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">GCS1</div><h2 class="sec__title">Prochain combat</h2></div>
+          <a href="evenement.html" class="link-arrow">Toute la fight card</a>
+        </div>
+        <div id="p-next"></div>
+      </div>
+    </section>
+
+    <section class="sec sec--black">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">Roster</div><h2 class="sec__title">Autres combattants</h2></div>
+          <div class="rail__btns">
+            <button class="rail__btn" data-rail-prev aria-label="Précédent">←</button>
+            <button class="rail__btn" data-rail-next aria-label="Suivant">→</button>
+          </div>
+        </div>
+        <div class="rail"><div class="rail__track" id="others"></div></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

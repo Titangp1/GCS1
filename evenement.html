@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Événement · Fight card | GCS1</title>
+  <meta name="description" content="La fight card de GCS1, première édition du club de sports de combat Classe × BDE." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="evenement" data-hero>
+
+  <main>
+    <section class="ehero" id="ehero"></section>
+
+    <section class="sec" id="fightcard">
+      <div class="wrap">
+        <div class="sec__head sec__head--center" data-anim="fade-up">
+          <div class="t-prefix">Carte des combats</div>
+          <h2 class="sec__title">Fight card</h2>
+        </div>
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div id="panels"></div>
+      </div>
+    </section>
+
+    <section class="sec sec--ink" id="posters-sec">
+      <div class="wrap posters-wrap">
+        <div class="posters-intro" data-anim="fade-left">
+          <div class="t-prefix">Officiel</div>
+          <h2 class="sec__title">Les affiches</h2>
+          <p class="muted">Clique sur une affiche pour la voir en grand.</p>
+        </div>
+        <div class="posters" id="posters"></div>
+      </div>
+    </section>
+
+    <section class="sec sec--grey" id="infos">
+      <div class="wrap">
+        <div class="sec__head sec__head--center" data-anim="fade-up">
+          <div class="t-prefix">Le jour J</div>
+          <h2 class="sec__title">Infos pratiques</h2>
+        </div>
+        <div class="info-grid" id="infos-grid"></div>
+      </div>
+    </section>
+
+    <section class="join">
+      <h2 data-anim="fade-up">Viens supporter ton camp</h2>
+      <p data-anim="fade-up" style="--d:.1s">Coin rouge ou coin bleu : choisis ton combattant et viens mettre l'ambiance.</p>
+      <div data-anim="fade-up" style="--d:.2s"><a href="combattants.html" class="btn btn--white">Voir les combattants</a></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

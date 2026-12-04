@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCS1 — Première édition | Boxe anglaise · Striking · Muay thaï · Grappling</title>
+  <meta name="description" content="GCS1, la première édition du club de sports de combat de la classe avec le BDE. Deux combats pour le titre : Edis vs Raphaël et Cody vs Maxence." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="GCS1 — Première édition" />
+  <meta property="og:description" content="Deux combats pour le titre. Salle de sport du bâtiment." />
+  <meta property="og:image" content="photos/gcs1-two-title-fights.webp" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="photos/gcs1-hero.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="accueil" data-hero>
+
+  <main>
+    <!-- 1. Hero plein écran -->
+    <section class="xhero" id="xhero" aria-label="À la une"></section>
+
+    <!-- 2. Main card -->
+    <section class="sec sec--black card-sec" id="card">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">GCS1 · Fight card</div><h2 class="sec__title">Main card</h2></div>
+          <a href="evenement.html#fightcard" class="link-arrow">Toute la fight card</a>
+        </div>
+        <div class="matches" id="matches"></div>
+      </div>
+    </section>
+
+    <!-- 3. Affiches -->
+    <section class="sec sec--ink" id="posters-sec">
+      <div class="wrap posters-wrap">
+        <div class="posters-intro" data-anim="fade-left">
+          <div class="t-prefix">Officiel</div>
+          <h2 class="sec__title">Les affiches</h2>
+          <p class="muted">Les affiches officielles des combats pour le titre. Clique pour les voir en grand.</p>
+          <a href="evenement.html" class="btn btn--white">L'événement</a>
+        </div>
+        <div class="posters" id="posters"></div>
+      </div>
+    </section>
+
+    <!-- 4. Combattants -->
+    <section class="sec stories-sec">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">Roster</div><h2 class="sec__title">Les combattants</h2></div>
+          <div class="rail__btns">
+            <button class="rail__btn" data-rail-prev aria-label="Précédent"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="rail__btn" data-rail-next aria-label="Suivant"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="rail"><div class="rail__track" id="stories"></div></div>
+      </div>
+    </section>
+
+    <!-- 5. Disciplines -->
+    <section class="sec sec--black">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">Quatre styles</div><h2 class="sec__title">Les disciplines</h2></div>
+          <a href="disciplines.html" class="link-arrow">Toutes les règles</a>
+        </div>
+        <div class="dstrip" id="disc-strip"></div>
+      </div>
+    </section>
+
+    <!-- 6. À la une -->
+    <section class="sec sec--grey" id="actus">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">Actus</div><h2 class="sec__title">À la une</h2></div>
+        </div>
+        <div class="lgrid-wrap">
+          <div class="lgrid" id="lgrid"></div>
+          <aside class="lside" id="lside"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="join">
+      <h2 data-anim="fade-up">Monte dans la zone de combat</h2>
+      <p data-anim="fade-up" style="--d:.1s">Le club est ouvert à toute l'école. Débutant ou pas, viens t'entraîner en boxe anglaise, striking, muay thaï ou grappling.</p>
+      <div data-anim="fade-up" style="--d:.2s"><a href="club.html#rejoindre" class="btn btn--white">Rejoindre le club</a></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

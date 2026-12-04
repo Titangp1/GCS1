@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le club | GCS1</title>
+  <meta name="description" content="Le club de sports de combat de la classe, avec le BDE : entraînements, règlement, FAQ." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="club" data-hero>
+
+  <main>
+    <header class="masthead masthead--dark">
+      <div class="masthead__bg bg-ring"></div>
+      <div class="t-prefix" data-anim="fade-up">Classe × BDE</div>
+      <h1 class="masthead__title" data-anim="fade-up" style="--d:.1s">Le club</h1>
+      <p class="masthead__sub" data-anim="fade-up" style="--d:.2s">Un club de sports de combat créé par la classe, porté par le BDE, ouvert à toute l'école. Rendez-vous dans la <span data-lieu></span>.</p>
+    </header>
+
+    <section class="sec sec--black sec--flush">
+      <div class="wrap">
+        <div class="pillars">
+          <article class="pillar" data-anim="fade-up"><div class="pillar__n">01</div><h3>S'entraîner</h3><p>Boxe anglaise, striking, muay thaï et grappling : technique, cardio, sparring encadré. Les débutants sont les bienvenus et personne n'est obligé de combattre.</p></article>
+          <article class="pillar" data-anim="fade-up" style="--d:.1s"><div class="pillar__n">02</div><h3>Se protéger</h3><p>Protège-dents pour tous, gants, casque et protège-tibias selon la discipline. Pas d'équipement, pas de combat.</p></article>
+          <article class="pillar" data-anim="fade-up" style="--d:.2s"><div class="pillar__n">03</div><h3>Se respecter</h3><p>Fair-play avant tout. On se check avant, on se check après. L'arbitre a toujours le dernier mot.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="entrainements">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">Planning</div><h2 class="sec__title">Entraînements</h2></div>
+          <p class="muted" style="max-width:360px">Toutes les séances ont lieu dans la <span data-lieu></span>.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="sched">
+            <thead><tr><th>Jour</th><th>Discipline</th><th>Horaire</th><th>Au programme</th></tr></thead>
+            <tbody id="sched"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--grey" id="regles">
+      <div class="wrap">
+        <div class="sec__head" data-anim="fade-up">
+          <div><div class="t-prefix">Le règlement</div><h2 class="sec__title">Règles du club</h2></div>
+          <a href="disciplines.html" class="link-arrow">Règles par discipline</a>
+        </div>
+        <ol class="rules" data-anim="fade-up">
+          <li><div><b>Une discipline par combat</b><span>Boxe anglaise, striking, muay thaï ou grappling : les règles changent selon la discipline choisie.</span></div></li>
+          <li><div><b>Équipement obligatoire</b><span>Protège-dents pour tous. Gants, casque et protège-tibias selon la discipline.</span></div></li>
+          <li><div><b>Arbitre</b><span>Il peut arrêter le combat à tout moment. Sa décision est finale.</span></div></li>
+          <li><div><b>Appariement</b><span>Les adversaires sont appariés par poids, gabarit et niveau.</span></div></li>
+          <li><div><b>Abandon</b><span>Chaque combattant peut taper ou arrêter quand il veut, sans jugement.</span></div></li>
+          <li><div><b>Contrôle technique</b><span>Pas de combat sans avoir suivi les entraînements de la discipline.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="wrap wrap--narrow">
+        <div class="sec__head sec__head--center" data-anim="fade-up">
+          <div class="t-prefix">Questions</div><h2 class="sec__title">FAQ</h2>
+        </div>
+        <div class="faq" data-anim="fade-up">
+          <div class="faq__item"><button class="faq__q" aria-expanded="false">Faut-il avoir déjà pratiqué ?</button><div class="faq__a"><div><p>Non. Les entraînements sont ouverts aux débutants, on commence par les bases de chaque discipline : garde, déplacements, chutes, contrôles.</p></div></div></div>
+          <div class="faq__item"><button class="faq__q" aria-expanded="false">Est-ce que je dois combattre ?</button><div class="faq__a"><div><p>Non, combattre lors d'une édition GCS est un choix. Tu peux simplement t'entraîner.</p></div></div></div>
+          <div class="faq__item"><button class="faq__q" aria-expanded="false">Quelle différence entre boxe anglaise, striking et muay thaï ?</button><div class="faq__a"><div><p>La boxe anglaise se limite aux poings. Le striking ajoute les coups de pied. Le muay thaï ajoute les genoux et le clinch (corps à corps debout). Le détail est sur la page Disciplines.</p></div></div></div>
+          <div class="faq__item"><button class="faq__q" aria-expanded="false">Qui fournit l'équipement ?</button><div class="faq__a"><div><p>Le BDE met à disposition une partie du matériel (gants, casques, tapis). Le protège-dents reste personnel.</p></div></div></div>
+          <div class="faq__item"><button class="faq__q" aria-expanded="false">Comment assister à GCS1 ?</button><div class="faq__a"><div><p>Toutes les infos (date, lieu, entrée) sont sur la page Événement et seront relayées par le BDE.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="join" id="rejoindre">
+      <h2 data-anim="fade-up">Rejoins le club</h2>
+      <p data-anim="fade-up" style="--d:.1s">Inscriptions auprès du BDE ou directement auprès d'un membre de la classe.</p>
+      <div data-anim="fade-up" style="--d:.2s"><a href="combattants.html" class="btn btn--white">Rencontrer l'équipe</a></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

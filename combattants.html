@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les combattants | GCS1</title>
+  <meta name="description" content="Découvrez les combattants de GCS1 : boxe anglaise, striking, muay thaï et grappling." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="combattants" data-hero>
+
+  <main>
+    <h1 class="sr-only">Les combattants</h1>
+
+    <!-- Hero plein écran en carrousel -->
+    <section class="hero" id="hero" aria-label="À la une"></section>
+    <div class="in-action" id="in-action"></div>
+
+    <!-- Roster (style "titulaires") -->
+    <section class="sec" id="roster">
+      <div class="wrap">
+        <div class="view-header" data-anim="fade-up">
+          <div class="view-header__eyebrow">GCS1</div>
+          <h2 class="sec__title">Le roster</h2>
+        </div>
+        <div class="filters" data-anim="fade-up">
+          <div class="ftabs" id="f-tabs" role="tablist" aria-label="Filtrer par discipline"></div>
+          <div class="filters__right">
+            <select id="f-cat" class="fselect" aria-label="Filtrer par catégorie de poids"></select>
+          <label class="search">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input id="f-q" type="search" placeholder="Rechercher" aria-label="Rechercher un combattant" />
+          </label>
+          </div>
+        </div>
+        <ul class="listing" id="listing"></ul>
+        <div class="view-footer" data-anim="fade-up">
+          <a href="classement.html">Classement par discipline</a>
+          <a href="evenement.html#fightcard">Voir la fight card</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
