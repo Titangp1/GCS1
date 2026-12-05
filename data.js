@@ -87,15 +87,15 @@ const COMBATTANTS = [
 const FIGHT_CARD = [
   { titre: "Main event",    discipline: "", categorie: "-61 kg",       ceinture: true,  rouge: "edis", bleu: "raphael", affiche: "photos/affiche-edis-raphael.webp" },
   { titre: "Co-main event", discipline: "", categorie: "Poids légers", ceinture: true,  rouge: "cody", bleu: "maxence", affiche: "photos/affiche-cody-maxence.webp" },
-  { titre: "Combat 3",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "nolan",  bleu: "alexis", affiche: "" },
-  { titre: "Combat 4",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "chaine", bleu: "noah",   affiche: "" },
+  { titre: "Combat 3",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "nolan",  bleu: "chaine", affiche: "" },
+  { titre: "Combat 4",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "alexis", bleu: "noah",   affiche: "" },
 ];
 
 /* --- Actualités (accueil) ----------------------------------
    image : "" = visuel graphique automatique
 */
 const ACTUS = [
-  { categorie: "Annonces",    titre: "Quatre combats, deux ceintures à GCS1", texte: "Edis vs Raphaël et Cody vs Maxence pour les deux premières ceintures du club, plus Nolan vs Alexis et Chaïne vs Noah.", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/gcs1-two-title-fights.webp" },
+  { categorie: "Annonces",    titre: "Quatre combats, deux ceintures à GCS1", texte: "Edis vs Raphaël et Cody vs Maxence pour les deux premières ceintures du club, plus Nolan vs Chaïne et Alexis vs Noah.", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/gcs1-two-title-fights.webp" },
   { categorie: "Title fight", titre: "Edis vs Raphaël, le main event", texte: "", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/affiche-edis-raphael.webp" },
   { categorie: "Title fight", titre: "Cody vs Maxence chez les poids légers", texte: "", date: "Cette semaine", lien: "evenement.html#fightcard", image: "photos/affiche-cody-maxence.webp" },
   { categorie: "Combattants", titre: "Les 8 combattants de la première édition", texte: "", date: "Cette semaine", lien: "combattants.html", image: "" },
@@ -126,8 +126,8 @@ const TABLEAU = {
   matchs: [
     { id: "M1", tour: "quart", cote: "gauche", rouge: "edis", bleu: "raphael", vainqueur: null },
     { id: "M2", tour: "quart", cote: "gauche", rouge: "cody", bleu: "maxence", vainqueur: null },
-    { id: "M3", tour: "quart", cote: "droite", rouge: "nolan", bleu: "alexis", vainqueur: null },
-    { id: "M4", tour: "quart", cote: "droite", rouge: "chaine", bleu: "noah", vainqueur: null },
+    { id: "M3", tour: "quart", cote: "droite", rouge: "nolan", bleu: "chaine", vainqueur: null },
+    { id: "M4", tour: "quart", cote: "droite", rouge: "alexis", bleu: "noah", vainqueur: null },
     { id: "M5", tour: "demi",  cote: "gauche", de: ["M1", "M2"], vainqueur: null },
     { id: "M6", tour: "demi",  cote: "droite", de: ["M3", "M4"], vainqueur: null },
     { id: "M7", tour: "finale",                de: ["M5", "M6"], vainqueur: null },
