@@ -1208,3 +1208,17 @@ body[data-hero] .hdr:not(.is-solid) .progress { opacity: 0; }
   .tt-col--red .tt-col__vids, .tt-col--blue .tt-col__vids { justify-content: center; }
   .tt-col__vids .tt { width: min(300px, 100%); }
 }
+
+/* ---------- Galerie d'entraînement (profil) ---------- */
+.gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.gal__item { margin: 0; }
+.gal__media { position: relative; aspect-ratio: 4 / 5; background: var(--g9); overflow: hidden; }
+.gal__media img, .gal__media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gal__zoom { display: block; width: 100%; height: 100%; padding: 0; cursor: zoom-in; }
+.gal__zoom img { transition: transform .6s var(--ease); }
+.gal__zoom:hover img { transform: scale(1.05); }
+.gal__type { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--red); color: var(--white); font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; pointer-events: none; }
+.gal__type .ic { width: 14px; height: 14px; }
+.gal__item figcaption { margin-top: 10px; font-family: var(--cond); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: 1.05rem; color: var(--g6); }
+.gal__empty { grid-column: 1 / -1; border: 2px dashed var(--g2); padding: 50px 20px; }
+@media (max-width: 600px) { .gal { grid-template-columns: repeat(2, 1fr); gap: 10px; } }

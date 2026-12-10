@@ -77,6 +77,31 @@ const COMBATTANTS = [
   { id: "noah",    prenom: "Noah",    nom: "", surnom: "", discipline: "", categorie: "-85 kg", taille: "1m78", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "noah.vilt", photo: "photos/noah.webp" },
 ];
 
+/* --- Galerie d'entraînement (page profil) -----------------
+   Une liste par combattant (clé = id du combattant).
+   Range les fichiers dans galerie/<id>/ (ex : galerie/cody/sparring.mp4).
+   type    : "photo" ou "video"
+   src     : chemin du fichier (.webp / .jpg pour les photos, .mp4 pour les vidéos)
+   poster  : image d'aperçu d'une vidéo (facultatif)
+   legende : petit texte sous la photo ou la vidéo (facultatif)
+   date    : texte libre, ex : "12 déc." (facultatif)
+   Exemple :
+     cody: [
+       { type: "photo", src: "galerie/cody/sac.webp", legende: "Travail au sac", date: "12 déc." },
+       { type: "video", src: "galerie/cody/sparring.mp4", poster: "galerie/cody/sparring.jpg", legende: "Sparring muay thaï" },
+     ],
+*/
+const GALERIE = {
+  edis: [],
+  raphael: [],
+  cody: [],
+  maxence: [],
+  chaine: [],
+  alexis: [],
+  nolan: [],
+  noah: [],
+};
+
 /* --- Fight card --------------------------------------------
    rouge / bleu : id d'un combattant, null = à définir
    discipline   : "boxe", "striking", "muay-thai", "grappling" ou "" (à confirmer)

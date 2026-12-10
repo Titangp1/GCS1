@@ -635,6 +635,41 @@
     render();
   };
 
+  /* ---------- GALERIE D'ENTRAÎNEMENT (profil) ---------- */
+  const galType = (it) => (it.type === "video" ? "video" : "photo");
+  const galItem = (it, f, i) => {
+    const alt = it.legende || "Entraînement de " + f.prenom;
+    const cap = [it.legende, it.date].filter(Boolean).map(esc).join(" · ");
+    const media = galType(it) === "video"
+      ? `<video src="${esc(it.src)}" ${it.poster ? `poster="${esc(it.poster)}"` : ""} controls playsinline preload="metadata"></video><span class="gal__type">${icon("play")} Vidéo</span>`
+      : `<button class="gal__zoom" data-lightbox="${esc(it.src)}" data-alt="${esc(alt)}"><img src="${esc(it.src)}" alt="${esc(alt)}" loading="lazy"></button>`;
+    return `<figure class="gal__item" data-anim="fade-up" style="--d:${Math.min(i, 6) * 0.06}s">
+        <div class="gal__media">${media}</div>${cap ? `<figcaption>${cap}</figcaption>` : ""}</figure>`;
+  };
+  function renderGalerie(f) {
+    const el = $("#gal"), tabs = $("#gal-tabs");
+    if (!el) return;
+    const items = (typeof GALERIE !== "undefined" && GALERIE[f.id]) || [];
+    if (!items.length) {
+      tabs.innerHTML = "";
+      el.innerHTML = `<div class="empty gal__empty">Les photos et vidéos d'entraînement de ${esc(f.prenom)} arrivent bientôt</div>`;
+      return;
+    }
+    const n = (t) => items.filter((it) => galType(it) === t).length;
+    const list = [["", "Tout", items.length], ["photo", "Photos", n("photo")], ["video", "Vidéos", n("video")]].filter(([k, , c]) => !k || c);
+    tabs.innerHTML = list.length > 2 ? list.map(([k, l, c], i) => `<button class="ftab ${i ? "" : "is-active"}" data-g="${k}">${l} <span>${c}</span></button>`).join("") : "";
+    const show = (k) => {
+      el.innerHTML = items.filter((it) => !k || galType(it) === k).map((it, i) => galItem(it, f, i)).join("");
+      observe();
+    };
+    tabs.onclick = (e) => {
+      const b = e.target.closest(".ftab"); if (!b) return;
+      $$(".ftab", tabs).forEach((x) => x.classList.toggle("is-active", x === b));
+      show(b.dataset.g);
+    };
+    show("");
+  }
+
   /* ---------- PROFIL ---------- */
   pages.combattant = () => {
     const id = new URLSearchParams(location.search).get("id");
@@ -677,6 +712,7 @@
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(val(v))}</dd></div>`).join("");
 
     if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), boutsWithVideos().filter((b) => b.rouge === f.id || b.bleu === f.id));
+    renderGalerie(f);
     const nb = nextBout(f.id);
     $("#p-next").innerHTML = nb ? boutHTML(nb, 1) : `<div class="empty">Adversaire annoncé bientôt</div>`;
 
