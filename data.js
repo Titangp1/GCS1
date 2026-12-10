@@ -94,7 +94,9 @@ const COMBATTANTS = [
 const GALERIE = {
   edis: [],
   raphael: [],
-  cody: [],
+  cody: [
+    { type: "video", src: "galerie/cody/edit-cody.mp4", poster: "galerie/cody/edit-cody.jpg", legende: "Entraînement aux paos" },
+  ],
   maxence: [],
   chaine: [],
   alexis: [],
