@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trashtalk | GCS1</title>
+  <meta name="description" content="Les vidéos Trashtalk des combattants de GCS1, combat par combat." />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body data-page="trashtalk" data-hero>
+
+  <main>
+    <header class="masthead masthead--dark tt-hero">
+      <div class="masthead__bg tt-hero__bg"></div>
+      <span class="tt-hero__ghost" aria-hidden="true">TRASHTALK</span>
+      <div class="t-prefix" data-anim="fade-up">GCS1 · Avant le combat</div>
+      <h1 class="masthead__title" data-anim="fade-up" style="--d:.1s">Trashtalk</h1>
+      <p class="masthead__sub" data-anim="fade-up" style="--d:.2s">Les combattants se parlent avant de se retrouver dans la zone de combat. Clique sur une vidéo pour la lancer avec le son.</p>
+      <p class="tt-hero__count" id="tt-count" data-anim="fade-up" style="--d:.25s"></p>
+      <nav class="disc-nav" id="tt-nav" data-anim="fade-up" style="--d:.3s" aria-label="Combats"></nav>
+    </header>
+
+    <section class="sec tt-sec tt-sec--page">
+      <div class="wrap">
+        <div id="trashtalk"></div>
+      </div>
+    </section>
+
+    <section class="join">
+      <h2 data-anim="fade-up">Rendez-vous dans la zone de combat</h2>
+      <p data-anim="fade-up" style="--d:.1s">Les mots, c'est fini le jour J. Toute la fight card est sur la page Événement.</p>
+      <div data-anim="fade-up" style="--d:.2s"><a href="evenement.html#fightcard" class="btn btn--white">Voir la fight card</a></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

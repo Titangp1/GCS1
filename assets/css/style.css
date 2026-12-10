@@ -1162,3 +1162,49 @@ body[data-hero] .hdr:not(.is-solid) .progress { opacity: 0; }
 .tt-vs { align-self: center; margin-top: -90px; }
 .tt__tag { top: auto; bottom: 14px; }
 .tt__play[hidden] { display: none; }
+
+/* ---------- Trashtalk : colonnes par combattant + page dédiée ---------- */
+.tt-cols { display: grid; grid-template-columns: 1fr auto 1fr; gap: 30px; align-items: start; }
+.tt-cols > .tt-vs { align-self: center; margin-top: 0; }
+.tt-col { display: flex; flex-direction: column; gap: 22px; }
+.tt-col__head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 2px solid #ff3b3b; }
+.tt-col--blue .tt-col__head { border-color: #5d8bff; flex-direction: row-reverse; text-align: right; }
+.tt-col__head small { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: #ff4d4d; }
+.tt-col--blue .tt-col__head small { color: #6f97ff; }
+.tt-col__head a, .tt-col__head b { font-family: var(--cond); font-weight: 700; text-transform: uppercase; font-size: 1.8rem; line-height: 1; }
+.tt-col__head a:hover { color: var(--gold); }
+.tt-col__head .tt__av { border-color: #ff3b3b; }
+.tt-col--blue .tt-col__head .tt__av { border-color: #5d8bff; }
+.tt-col__count { margin-left: auto; font-family: var(--cond); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--g4); }
+.tt-col--blue .tt-col__count { margin-left: 0; margin-right: auto; }
+.tt-col__vids { display: flex; gap: 18px; justify-content: center; }
+.tt-col--red .tt-col__vids { justify-content: flex-end; }
+.tt-col--blue .tt-col__vids { justify-content: flex-start; }
+.tt-col__vids .tt { width: min(280px, 100%); }
+.tt-col__vids.is-multi .tt { width: min(240px, calc(50% - 9px)); }
+.tt figcaption { padding-top: 12px; }
+.tt q { margin-top: 0; font-size: .92rem; }
+.tt--empty .tt__phone { border-style: dashed; border-color: #2c2c2c; background: repeating-linear-gradient(135deg, #0c0c0c 0 14px, #111 14px 28px); }
+.tt__soon { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 20px; }
+.tt__soon img, .tt__soon .silhouette { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; object-position: center 15%; filter: grayscale(1) brightness(.7); opacity: .8; background: #1a1a1a; }
+.tt__soon span { font-family: var(--cond); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 1.6rem; color: var(--g2); }
+.tt__soon small { color: var(--g4); font-size: .85rem; }
+.tt-bout { padding-bottom: 70px; border-bottom: 1px solid rgba(255,255,255,.08); scroll-margin-top: calc(var(--hdr) + 20px); }
+.tt-bout:last-child { border-bottom: 0; padding-bottom: 0; }
+.tt-bout + .tt-bout { margin-top: 70px; }
+.tt-sec--page { padding-top: 70px; }
+.tt-hero { padding-bottom: 70px; }
+.tt-hero__bg { background:
+  radial-gradient(ellipse at 20% 110%, rgba(210,10,10,.7), transparent 55%),
+  radial-gradient(ellipse at 80% 110%, rgba(31,79,209,.7), transparent 55%), #050505; }
+.tt-hero__ghost { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%) rotate(-4deg); font-family: var(--cond); font-weight: 800; font-style: italic; font-size: clamp(6rem, 19vw, 17rem); line-height: .8; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.08); white-space: nowrap; pointer-events: none; }
+.tt-hero__count { margin-top: 14px; font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); }
+.tt-nav__n { font-style: normal; display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 6px; border-radius: 10px; background: var(--red); font-size: .75rem; }
+@media (max-width: 800px) {
+  .tt-cols { grid-template-columns: 1fr; gap: 28px; }
+  .tt-cols > .tt-vs { justify-self: center; }
+  .tt-col--blue .tt-col__head { flex-direction: row; text-align: left; }
+  .tt-col--blue .tt-col__count { margin-left: auto; margin-right: 0; }
+  .tt-col--red .tt-col__vids, .tt-col--blue .tt-col__vids { justify-content: center; }
+  .tt-col__vids .tt { width: min(300px, 100%); }
+}

@@ -88,8 +88,9 @@ const COMBATTANTS = [
 const FIGHT_CARD = [
   { titre: "Main event",    discipline: "", categorie: "-61 kg",       ceinture: true,  rouge: "edis", bleu: "raphael", affiche: "photos/affiche-edis-raphael.webp",
     videos: [
-      { combattant: "edis",    src: "videos/trashtalk-edis.mp4",    poster: "videos/trashtalk-edis.jpg",    citation: "Je le prendions le manager là, j'ai le sang chaud" },
-      { combattant: "raphael", src: "videos/trashtalk-raphael.mp4", poster: "videos/trashtalk-raphael.jpg", citation: "Je t'attends mon couz1" },
+      { combattant: "raphael", src: "videos/trashtalk-raphael-1.mp4", poster: "videos/trashtalk-raphael-1.jpg", citation: "Je t'attends mon couz1" },
+      { combattant: "raphael", src: "videos/trashtalk-raphael-2.mp4", poster: "videos/trashtalk-raphael-2.jpg", citation: "Je le prendions le manager là, j'ai le sang chaud" },
+      // La vidéo d'Edis arrive : { combattant: "edis", src: "videos/trashtalk-edis.mp4", poster: "videos/trashtalk-edis.jpg", citation: "..." },
     ] },
   { titre: "Co-main event", discipline: "", categorie: "Poids légers", ceinture: true,  rouge: "cody", bleu: "maxence", affiche: "photos/affiche-cody-maxence.webp" },
   { titre: "Combat 3",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "nolan",  bleu: "chaine", affiche: "" },

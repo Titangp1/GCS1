@@ -19,6 +19,7 @@ La fight card, les combattants, le classement, les disciplines et toutes les inf
 <p>
 <a href="https://titangp1.github.io/GCS1/">Accueil</a> ·
 <a href="https://titangp1.github.io/GCS1/evenement.html">Événement</a> ·
+<a href="https://titangp1.github.io/GCS1/trashtalk.html">Trashtalk</a> ·
 <a href="https://titangp1.github.io/GCS1/combattants.html">Combattants</a> ·
 <a href="https://titangp1.github.io/GCS1/classement.html">Classement</a> ·
 <a href="https://titangp1.github.io/GCS1/disciplines.html">Disciplines</a> ·
@@ -78,6 +79,7 @@ La fight card, les combattants, le classement, les disciplines et toutes les inf
 |:--|:--|
 | **Accueil** | Grande photo des combattants, les quatre combats en face-à-face (dont les deux pour le titre) avec leur comparatif (catégorie, taille, record), les affiches officielles, le carrousel des combattants, les disciplines et les actus. |
 | **Événement** | Le main event, la date, le lieu, le compte à rebours, la fight card complète (main card et préliminaires), les vidéos Trashtalk, les affiches et les infos pratiques. |
+| **Trashtalk** | Une page dédiée aux vidéos des combattants, combat par combat : coin rouge contre coin bleu, avec « Vidéo à venir » pour ceux qui n'ont pas encore répondu. |
 | **Combattants** | Le roster complet, avec un filtre par discipline et par catégorie de poids, et une recherche. |
 | **Profil** | Une page par combattant : photo, catégorie, taille, record, taux de victoire, fiche complète et prochain combat. |
 | **Classement** | Le tableau du tournoi façon Coupe du monde (quarts, demies, finale et petite finale, les vainqueurs avancent tout seuls), puis les classements pound for pound, par catégorie de poids et par discipline. |
@@ -149,6 +151,7 @@ Puis ouvrir <http://localhost:8080>.
 GCS1/
 ├── index.html          Accueil
 ├── evenement.html      Fight card, affiches, infos pratiques
+├── trashtalk.html      Vidéos Trashtalk
 ├── combattants.html    Roster avec filtres
 ├── combattant.html     Profil (combattant.html?id=edis)
 ├── classement.html     Classements

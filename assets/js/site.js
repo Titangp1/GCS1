@@ -59,6 +59,7 @@
       { label: "Événement", href: "evenement.html", page: "evenement", sub: [
         { label: "Fight card", href: "evenement.html#fightcard" },
         { label: "Infos pratiques", href: "evenement.html#infos" },
+        { label: "Trashtalk", href: "trashtalk.html" },
       ] },
       { label: "Classement", href: "classement.html", page: "classement", sub: [
         { label: "Tableau du tournoi", href: "classement.html#tableau" },
@@ -70,6 +71,7 @@
       ] },
     ],
     right: [
+      { label: "Trashtalk", href: "trashtalk.html", page: "trashtalk" },
       { label: "Disciplines", href: "disciplines.html", page: "disciplines", sub: DISCIPLINES.map((d) => ({ label: d.nom, href: `disciplines.html#${d.id}` })) },
       { label: "Le club", href: "club.html", page: "club", sub: [
         { label: "Entraînements", href: "club.html#entrainements" },
@@ -79,7 +81,7 @@
       { label: "Rejoindre", href: "club.html#rejoindre", cta: true },
     ],
   };
-  const PAGE_NAMES = { accueil: "Accueil", evenement: "Événement", classement: "Classement", combattants: "Combattants", combattant: "Combattants", disciplines: "Disciplines", club: "Le club" };
+  const PAGE_NAMES = { accueil: "Accueil", evenement: "Événement", classement: "Classement", combattants: "Combattants", combattant: "Combattants", disciplines: "Disciplines", club: "Le club", trashtalk: "Trashtalk" };
   const activePage = PAGE === "combattant" ? "combattants" : PAGE;
 
   const navItem = (it) => `
@@ -162,6 +164,7 @@
           <li><a href="evenement.html">Événement</a></li>
           <li><a href="evenement.html#fightcard">Fight card</a></li>
           <li><a href="evenement.html#infos">Infos pratiques</a></li>
+          <li><a href="trashtalk.html">Trashtalk</a></li>
         </ul></div>
         <div><h4>Combattants</h4><ul>
           <li><a href="combattants.html">Tous les combattants</a></li>
@@ -388,39 +391,50 @@
 
   /* Vidéos "Trashtalk" */
   const allVideos = () => FIGHT_CARD.flatMap((b) => (b.videos || []).map((v) => ({ ...v, bout: b })));
-  const ttCard = (v, i) => {
-    const f = byId(v.combattant);
-    const side = v.bout.rouge === v.combattant ? "red" : "blue";
-    return `
-      <figure class="tt tt--${side}" data-anim="fade-up" style="--d:${i * 0.12}s">
+  const ttCard = (v, side, i) => `
+      <figure class="tt tt--${side}" data-anim="fade-up" style="--d:${i * 0.1}s">
         <div class="tt__phone">
           <video src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} playsinline preload="none" loop></video>
-          <button class="tt__play" aria-label="Lire le trashtalk de ${esc(f ? f.prenom : "")}">${icon("play")}</button>
+          <button class="tt__play" aria-label="Lire la vidéo">${icon("play")}</button>
           <span class="tt__tag">Trashtalk</span>
         </div>
-        <figcaption>
-          <div class="tt__who">${f ? `<span class="tt__av">${photo(f)}</span>` : ""}<div><small>Coin ${side === "red" ? "rouge" : "bleu"}</small><a href="${f ? profil(f) : "#"}">${esc(f ? fullName(f) : "")}</a></div></div>
-          ${v.citation ? `<q>${esc(v.citation)}</q>` : ""}
-        </figcaption>
+        ${v.citation ? `<figcaption><q>${esc(v.citation)}</q></figcaption>` : ""}
       </figure>`;
+  const ttEmpty = (side, f) => `
+      <figure class="tt tt--${side} tt--empty" data-anim="fade-up">
+        <div class="tt__phone"><div class="tt__soon">${f ? photo(f) : ""}<span>Vidéo à venir</span><small>${f ? esc(f.prenom) + " n'a pas encore répondu" : ""}</small></div></div>
+      </figure>`;
+  const ttCol = (b, id, side) => {
+    const f = byId(id);
+    const vids = (b.videos || []).filter((v) => v.combattant === id);
+    return `
+      <div class="tt-col tt-col--${side}">
+        <div class="tt-col__head">
+          ${f ? `<span class="tt__av">${photo(f)}</span>` : ""}
+          <div><small>Coin ${side === "red" ? "rouge" : "bleu"}</small>${f ? `<a href="${profil(f)}">${esc(fullName(f))}</a>` : "<b>À définir</b>"}</div>
+          <span class="tt-col__count">${vids.length} vidéo${vids.length > 1 ? "s" : ""}</span>
+        </div>
+        <div class="tt-col__vids ${vids.length > 1 ? "is-multi" : ""}">${vids.length ? vids.map((v, i) => ttCard(v, side, i)).join("") : ttEmpty(side, f)}</div>
+      </div>`;
   };
-  function renderTrashtalk(el, list) {
-    if (!el) return false;
-    if (!list.length) return false;
-    const groups = [...new Set(list.map((v) => v.bout))];
-    el.innerHTML = groups.map((b) => {
-      const vids = list.filter((v) => v.bout === b).sort((x, y) => (x.combattant === b.rouge ? -1 : 1) - (y.combattant === b.rouge ? -1 : 1));
-      return `
-        <div class="tt-bout">
+  /* bouts : liste de combats à afficher */
+  function renderTrashtalk(el, bouts) {
+    if (!el || !bouts.length) return false;
+    el.innerHTML = bouts.map((b) => `
+        <article class="tt-bout" id="tt-${FIGHT_CARD.indexOf(b) + 1}">
           <div class="tt-bout__head" data-anim="fade-up">
-            <div class="bout__tags"><span class="t-tag">${esc(b.titre)}</span>${b.ceinture ? belt() : ""}</div>
+            <div class="bout__tags"><span class="t-tag">${esc(b.titre)}</span>${b.ceinture ? belt() : ""}${b.categorie ? `<span class="t-tag">${esc(b.categorie)}</span>` : ""}</div>
             <h3 class="tt-bout__title">${esc(boutTitle(b))}</h3>
           </div>
-          <div class="tt-grid">${vids.map((v, i) => (i === 1 ? `<div class="tt-vs" data-anim="zoom">VS</div>` : "") + ttCard(v, i)).join("")}</div>
-        </div>`;
-    }).join("");
+          <div class="tt-cols">
+            ${ttCol(b, b.rouge, "red")}
+            <div class="tt-vs" data-anim="zoom">VS</div>
+            ${ttCol(b, b.bleu, "blue")}
+          </div>
+        </article>`).join("");
     return true;
   }
+  const boutsWithVideos = () => FIGHT_CARD.filter((b) => (b.videos || []).length);
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".tt__play");
     if (!btn) return;
@@ -498,7 +512,7 @@
       </a>` : "");
 
     /* 2 bis. Trashtalk */
-    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), allVideos());
+    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), boutsWithVideos());
 
     /* 3. Affiches */
     const posters = FIGHT_CARD.filter((b) => b.affiche);
@@ -660,7 +674,7 @@
     $("#p-bio").innerHTML = [["Discipline", dd?.nom], ["Catégorie", f.categorie], ["Taille", f.taille], ["Âge", f.age], ["Allonge", f.allonge], ["Garde", f.garde], ["Club", "GCS"], ["Instagram", f.instagram ? "@" + f.instagram : ""]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(val(v))}</dd></div>`).join("");
 
-    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), allVideos().filter((v) => v.bout.rouge === f.id || v.bout.bleu === f.id));
+    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), boutsWithVideos().filter((b) => b.rouge === f.id || b.bleu === f.id));
     const nb = nextBout(f.id);
     $("#p-next").innerHTML = nb ? boutHTML(nb, 1) : `<div class="empty">Adversaire annoncé bientôt</div>`;
 
@@ -688,7 +702,7 @@
       </div>
       <div id="flip-event" data-anim="fade-up" style="--d:.5s"></div>`;
     flipClock($("#flip-event"));
-    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), allVideos());
+    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), boutsWithVideos());
     const posters = FIGHT_CARD.filter((b) => b.affiche);
     if ($("#posters")) { $("#posters").innerHTML = posters.map(posterCard).join(""); $("#posters-sec").hidden = !posters.length; }
 
@@ -842,6 +856,15 @@
         </div>
       </section>`;
     }).join("");
+  };
+
+  /* ---------- TRASHTALK ---------- */
+  pages.trashtalk = () => {
+    const bouts = FIGHT_CARD.filter((b) => byId(b.rouge) && byId(b.bleu));
+    const n = allVideos().length;
+    $("#tt-count").textContent = `${n} vidéo${n > 1 ? "s" : ""} · ${bouts.length} combats`;
+    $("#tt-nav").innerHTML = bouts.map((b, i) => `<a href="#tt-${FIGHT_CARD.indexOf(b) + 1}" class="dnav"><span>${pad(i + 1)}</span>${esc(boutTitle(b))}${(b.videos || []).length ? ` <i class="tt-nav__n">${b.videos.length}</i>` : ""}</a>`).join("");
+    renderTrashtalk($("#trashtalk"), bouts);
   };
 
   /* ---------- CLUB ---------- */
