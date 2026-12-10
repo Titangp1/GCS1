@@ -28,6 +28,7 @@
     instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
     clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    play: '<path d="M8 5.5v13l11-6.5z" fill="currentColor"/>',
     shield: '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/>',
   };
   const icon = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
@@ -384,6 +385,56 @@
       </figcaption>
     </figure>`;
 
+
+  /* Vidéos "Trashtalk" */
+  const allVideos = () => FIGHT_CARD.flatMap((b) => (b.videos || []).map((v) => ({ ...v, bout: b })));
+  const ttCard = (v, i) => {
+    const f = byId(v.combattant);
+    const side = v.bout.rouge === v.combattant ? "red" : "blue";
+    return `
+      <figure class="tt tt--${side}" data-anim="fade-up" style="--d:${i * 0.12}s">
+        <div class="tt__phone">
+          <video src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} playsinline preload="none" loop></video>
+          <button class="tt__play" aria-label="Lire le trashtalk de ${esc(f ? f.prenom : "")}">${icon("play")}</button>
+          <span class="tt__tag">Trashtalk</span>
+        </div>
+        <figcaption>
+          <div class="tt__who">${f ? `<span class="tt__av">${photo(f)}</span>` : ""}<div><small>Coin ${side === "red" ? "rouge" : "bleu"}</small><a href="${f ? profil(f) : "#"}">${esc(f ? fullName(f) : "")}</a></div></div>
+          ${v.citation ? `<q>${esc(v.citation)}</q>` : ""}
+        </figcaption>
+      </figure>`;
+  };
+  function renderTrashtalk(el, list) {
+    if (!el) return false;
+    if (!list.length) return false;
+    const groups = [...new Set(list.map((v) => v.bout))];
+    el.innerHTML = groups.map((b) => {
+      const vids = list.filter((v) => v.bout === b).sort((x, y) => (x.combattant === b.rouge ? -1 : 1) - (y.combattant === b.rouge ? -1 : 1));
+      return `
+        <div class="tt-bout">
+          <div class="tt-bout__head" data-anim="fade-up">
+            <div class="bout__tags"><span class="t-tag">${esc(b.titre)}</span>${b.ceinture ? belt() : ""}</div>
+            <h3 class="tt-bout__title">${esc(boutTitle(b))}</h3>
+          </div>
+          <div class="tt-grid">${vids.map((v, i) => (i === 1 ? `<div class="tt-vs" data-anim="zoom">VS</div>` : "") + ttCard(v, i)).join("")}</div>
+        </div>`;
+    }).join("");
+    return true;
+  }
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".tt__play");
+    if (!btn) return;
+    const vid = btn.parentElement.querySelector("video");
+    $$(".tt video").forEach((v) => { if (v !== vid) { v.pause(); } });
+    vid.controls = true; btn.hidden = true; vid.play();
+  });
+  document.addEventListener("pause", (e) => { if (e.target.closest && e.target.closest(".tt")) e.target.closest(".tt").classList.remove("is-playing"); }, true);
+  document.addEventListener("play", (e) => {
+    if (!e.target.closest || !e.target.closest(".tt")) return;
+    $$(".tt video").forEach((v) => { if (v !== e.target) v.pause(); });
+    e.target.closest(".tt").classList.add("is-playing");
+  }, true);
+
   /* =========================================================
      PAGES
      ========================================================= */
@@ -445,6 +496,9 @@
         <span><b>+${tbd}</b> combat${tbd > 1 ? "s" : ""} à annoncer</span>
         <span class="link-arrow">Toute la fight card</span>
       </a>` : "");
+
+    /* 2 bis. Trashtalk */
+    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), allVideos());
 
     /* 3. Affiches */
     const posters = FIGHT_CARD.filter((b) => b.affiche);
@@ -606,6 +660,7 @@
     $("#p-bio").innerHTML = [["Discipline", dd?.nom], ["Catégorie", f.categorie], ["Taille", f.taille], ["Âge", f.age], ["Allonge", f.allonge], ["Garde", f.garde], ["Club", "GCS"], ["Instagram", f.instagram ? "@" + f.instagram : ""]]
       .map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(val(v))}</dd></div>`).join("");
 
+    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), allVideos().filter((v) => v.bout.rouge === f.id || v.bout.bleu === f.id));
     const nb = nextBout(f.id);
     $("#p-next").innerHTML = nb ? boutHTML(nb, 1) : `<div class="empty">Adversaire annoncé bientôt</div>`;
 
@@ -633,6 +688,7 @@
       </div>
       <div id="flip-event" data-anim="fade-up" style="--d:.5s"></div>`;
     flipClock($("#flip-event"));
+    if ($("#tt-sec")) $("#tt-sec").hidden = !renderTrashtalk($("#trashtalk"), allVideos());
     const posters = FIGHT_CARD.filter((b) => b.affiche);
     if ($("#posters")) { $("#posters").innerHTML = posters.map(posterCard).join(""); $("#posters-sec").hidden = !posters.length; }
 

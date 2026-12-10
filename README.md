@@ -77,7 +77,7 @@ La fight card, les combattants, le classement, les disciplines et toutes les inf
 | Page | Ce qu'on y trouve |
 |:--|:--|
 | **Accueil** | Grande photo des combattants, les quatre combats en face-à-face (dont les deux pour le titre) avec leur comparatif (catégorie, taille, record), les affiches officielles, le carrousel des combattants, les disciplines et les actus. |
-| **Événement** | Le main event, la date, le lieu, le compte à rebours, la fight card complète (main card et préliminaires), les affiches et les infos pratiques. |
+| **Événement** | Le main event, la date, le lieu, le compte à rebours, la fight card complète (main card et préliminaires), les vidéos Trashtalk, les affiches et les infos pratiques. |
 | **Combattants** | Le roster complet, avec un filtre par discipline et par catégorie de poids, et une recherche. |
 | **Profil** | Une page par combattant : photo, catégorie, taille, record, taux de victoire, fiche complète et prochain combat. |
 | **Classement** | Le tableau du tournoi façon Coupe du monde (quarts, demies, finale et petite finale, les vainqueurs avancent tout seuls), puis les classements pound for pound, par catégorie de poids et par discipline. |
@@ -119,7 +119,7 @@ Tout le contenu est dans un seul fichier : [`data.js`](data.js). Les pages se me
 |:--|:--|
 | Date, lieu, entrée | `EVENEMENT` (la date au format `"2027-03-15T18:00"` active le compte à rebours) |
 | Un combattant (photo, catégorie, taille, discipline, record, Instagram) | `COMBATTANTS` |
-| Les combats, les title fights, les affiches | `FIGHT_CARD` |
+| Les combats, les title fights, les affiches, les vidéos Trashtalk | `FIGHT_CARD` (vidéos dans [`videos/`](videos)) |
 | Les règles d'une discipline | `DISCIPLINES` |
 | Les actus de l'accueil | `ACTUS` |
 | Le planning des entraînements | `ENTRAINEMENTS` |

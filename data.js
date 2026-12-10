@@ -82,10 +82,15 @@ const COMBATTANTS = [
    discipline   : "boxe", "striking", "muay-thai", "grappling" ou "" (à confirmer)
    ceinture     : true = combat pour le titre
    affiche      : image de l'affiche du combat (facultatif)
+   videos       : vidéos "Trashtalk" (facultatif) : { combattant, src, poster, citation }
    Les 2 premiers combats = "Main card", les autres = "Préliminaires".
 */
 const FIGHT_CARD = [
-  { titre: "Main event",    discipline: "", categorie: "-61 kg",       ceinture: true,  rouge: "edis", bleu: "raphael", affiche: "photos/affiche-edis-raphael.webp" },
+  { titre: "Main event",    discipline: "", categorie: "-61 kg",       ceinture: true,  rouge: "edis", bleu: "raphael", affiche: "photos/affiche-edis-raphael.webp",
+    videos: [
+      { combattant: "edis",    src: "videos/trashtalk-edis.mp4",    poster: "videos/trashtalk-edis.jpg",    citation: "Je le prendions le manager là, j'ai le sang chaud" },
+      { combattant: "raphael", src: "videos/trashtalk-raphael.mp4", poster: "videos/trashtalk-raphael.jpg", citation: "Je t'attends mon couz1" },
+    ] },
   { titre: "Co-main event", discipline: "", categorie: "Poids légers", ceinture: true,  rouge: "cody", bleu: "maxence", affiche: "photos/affiche-cody-maxence.webp" },
   { titre: "Combat 3",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "nolan",  bleu: "chaine", affiche: "" },
   { titre: "Combat 4",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "alexis", bleu: "noah",   affiche: "" },
