@@ -325,7 +325,10 @@
   });
 
   const titleBout = (id) => FIGHT_CARD.find((b) => b.ceinture && (b.rouge === id || b.bleu === id));
-  const discChip = (id) => chip(id) || '<span class="chip chip--tbd">Discipline à confirmer</span>';
+  /* Un combat peut mélanger plusieurs disciplines : discipline: ["grappling", "muay-thai"] */
+  const discList = (x) => [].concat(x || []).filter(Boolean);
+  const discChip = (x) => discList(x).map((id) => chip(id)).join("") || '<span class="chip chip--tbd">Discipline à confirmer</span>';
+  const boutFormat = (b) => b.format || disc(discList(b.discipline)[0])?.duree || "";
   const belt = (txt = "Title fight") => `<span class="belt">${icon("shield")} ${txt}</span>`;
 
   const storyCard = (f, i) => `
@@ -353,7 +356,6 @@
   };
 
   const boutHTML = (b, i) => {
-    const d = disc(b.discipline);
     return `
     <article class="bout ${i === 0 ? "bout--main" : ""}" data-anim="fade-up">
       <div class="bout__head">
@@ -362,7 +364,7 @@
       </div>
       <div class="bout__row">
         ${cornerHTML(b.rouge, "red")}
-        <div class="bout__vs"><b>VS</b><span>${esc(d ? d.duree : "")}</span></div>
+        <div class="bout__vs"><b>VS</b><span>${esc(boutFormat(b))}</span></div>
         ${cornerHTML(b.bleu, "blue")}
       </div>
     </article>`;
@@ -828,7 +830,7 @@
     $("#disc-nav").innerHTML = DISCIPLINES.map((d, i) => `<a href="#${d.id}" class="dnav dnav--${d.id}"><span>${pad(i + 1)}</span>${esc(d.nom)}</a>`).join("");
     $("#disc-list").innerHTML = DISCIPLINES.map((d, i) => {
       const fighters = COMBATTANTS.filter((f) => f.discipline === d.id);
-      const bouts = FIGHT_CARD.filter((b) => b.discipline === d.id).length;
+      const bouts = FIGHT_CARD.filter((b) => discList(b.discipline).includes(d.id)).length;
       return `
       <section class="dsec ${i % 2 ? "dsec--rev" : ""}" id="${d.id}">
         <div class="wrap dsec__in">

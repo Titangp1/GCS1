@@ -67,34 +67,36 @@ const DISCIPLINES = [
    instagram  : pseudo sans @, "" = pas de bouton Suivre
 */
 const COMBATTANTS = [
-  { id: "edis",    prenom: "Edis",    nom: "", surnom: "", discipline: "", categorie: "-61 kg", taille: "1m70", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/edis.webp" },
-  { id: "raphael", prenom: "Raphaël", nom: "", surnom: "", discipline: "", categorie: "-61 kg", taille: "1m74", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/raphael.webp" },
-  { id: "cody",    prenom: "Cody",    nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m70", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/cody.webp" },
-  { id: "maxence", prenom: "Maxence", nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m88", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/maxence.webp" },
-  { id: "chaine",  prenom: "Chaïne",  nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/chaine.webp" },
+  { id: "edis",    prenom: "Edis",    nom: "", surnom: "", discipline: "", categorie: "-61 kg", taille: "1m70", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "edisbsp", photo: "photos/edis.webp" },
+  { id: "raphael", prenom: "Raphaël", nom: "", surnom: "", discipline: "", categorie: "-61 kg", taille: "1m74", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "raph.bw", photo: "photos/raphael.webp" },
+  { id: "cody",    prenom: "Cody",    nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m70", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "cody.shz", photo: "photos/cody.webp" },
+  { id: "maxence", prenom: "Maxence", nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m88", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "mx.lyon", photo: "photos/maxence.webp" },
+  { id: "chaine",  prenom: "Chaïne",  nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "chaine_ghouaibi", photo: "photos/chaine.webp" },
   { id: "alexis",  prenom: "Alexis",  nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/alexis.webp" },
   { id: "nolan",   prenom: "Nolan",   nom: "", surnom: "", discipline: "", categorie: "-64 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/nolan.webp" },
-  { id: "noah",    prenom: "Noah",    nom: "", surnom: "", discipline: "", categorie: "-85 kg", taille: "1m78", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/noah.webp" },
+  { id: "noah",    prenom: "Noah",    nom: "", surnom: "", discipline: "", categorie: "-85 kg", taille: "1m78", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "noah.vilt", photo: "photos/noah.webp" },
 ];
 
 /* --- Fight card --------------------------------------------
    rouge / bleu : id d'un combattant, null = à définir
    discipline   : "boxe", "striking", "muay-thai", "grappling" ou "" (à confirmer)
+                  Plusieurs disciplines : ["grappling", "muay-thai"]
+   format       : texte du format, ex : "2 × 2 min + 2 × 2 min" (sinon la durée de la discipline)
    ceinture     : true = combat pour le titre
    affiche      : image de l'affiche du combat (facultatif)
    videos       : vidéos "Trashtalk" (facultatif) : { combattant, src, poster, citation }
    Les 2 premiers combats = "Main card", les autres = "Préliminaires".
 */
 const FIGHT_CARD = [
-  { titre: "Main event",    discipline: "", categorie: "-61 kg",       ceinture: true,  rouge: "edis", bleu: "raphael", affiche: "photos/affiche-edis-raphael.webp",
+  { titre: "Main event",    discipline: ["grappling", "muay-thai"], format: "2 × 2 min + 2 × 2 min", categorie: "-61 kg",       ceinture: true,  rouge: "edis", bleu: "raphael", affiche: "photos/affiche-edis-raphael.webp",
     videos: [
       { combattant: "raphael", src: "videos/trashtalk-raphael-1.mp4", poster: "videos/trashtalk-raphael-1.jpg", citation: "Je t'attends mon couz1" },
       { combattant: "raphael", src: "videos/trashtalk-raphael-2.mp4", poster: "videos/trashtalk-raphael-2.jpg", citation: "Je le prendions le manager là, j'ai le sang chaud" },
       // La vidéo d'Edis arrive : { combattant: "edis", src: "videos/trashtalk-edis.mp4", poster: "videos/trashtalk-edis.jpg", citation: "..." },
     ] },
-  { titre: "Co-main event", discipline: "", categorie: "Poids légers", ceinture: true,  rouge: "cody", bleu: "maxence", affiche: "photos/affiche-cody-maxence.webp" },
-  { titre: "Combat 3",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "nolan",  bleu: "chaine", affiche: "" },
-  { titre: "Combat 4",      discipline: "", categorie: "Poids libre",  ceinture: false, rouge: "alexis", bleu: "noah",   affiche: "" },
+  { titre: "Co-main event", discipline: ["grappling", "muay-thai"], format: "2 × 2 min + 2 × 2 min", categorie: "Poids légers", ceinture: true,  rouge: "cody", bleu: "maxence", affiche: "photos/affiche-cody-maxence.webp" },
+  { titre: "Combat 3",      discipline: ["striking", "grappling"],  format: "2 × 2 min + 2 × 2 min", categorie: "Poids libre",  ceinture: false, rouge: "nolan",  bleu: "chaine", affiche: "" },
+  { titre: "Combat 4",      discipline: ["muay-thai", "boxe"],      format: "2 × 2 min + 2 × 2 min", categorie: "Poids libre",  ceinture: false, rouge: "alexis", bleu: "noah",   affiche: "" },
 ];
 
 /* --- Actualités (accueil) ----------------------------------
