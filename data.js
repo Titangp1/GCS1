@@ -73,7 +73,7 @@ const COMBATTANTS = [
   { id: "maxence", prenom: "Maxence", nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m88", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "mx.lyon", photo: "photos/maxence.webp" },
   { id: "chaine",  prenom: "Chaïne",  nom: "", surnom: "", discipline: "", categorie: "-71 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "chaine_ghouaibi", photo: "photos/chaine.webp" },
   { id: "alexis",  prenom: "Alexis",  nom: "", surnom: "", discipline: "", categorie: "-80 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/alexis.webp" },
-  { id: "nolan",   prenom: "Nolan",   nom: "", surnom: "", discipline: "", categorie: "-64 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "", photo: "photos/nolan.webp" },
+  { id: "nolan",   prenom: "Nolan",   nom: "", surnom: "", discipline: "", categorie: "-64 kg", taille: "1m80", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "nono_chlcn", photo: "photos/nolan.webp" },
   { id: "noah",    prenom: "Noah",    nom: "", surnom: "", discipline: "", categorie: "-85 kg", taille: "1m78", poids: "", record: "0-0-0", allonge: "", age: "", garde: "", instagram: "noah.vilt", photo: "photos/noah.webp" },
 ];
 
