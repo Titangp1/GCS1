@@ -393,11 +393,19 @@
 
   /* Vidéos "Trashtalk" */
   const allVideos = () => FIGHT_CARD.flatMap((b) => (b.videos || []).map((v) => ({ ...v, bout: b })));
+  /* Un trashtalk peut aussi être une photo : { combattant, type: "photo", src, citation } */
+  const ttCountTxt = (list) => {
+    const p = list.filter((v) => v.type === "photo").length, n = list.length - p;
+    const parts = [n ? `${n} vidéo${n > 1 ? "s" : ""}` : "", p ? `${p} photo${p > 1 ? "s" : ""}` : ""].filter(Boolean);
+    return parts.join(" · ") || "0 vidéo";
+  };
   const ttCard = (v, side, i) => `
-      <figure class="tt tt--${side}" data-anim="fade-up" style="--d:${i * 0.1}s">
+      <figure class="tt tt--${side}${v.type === "photo" ? " tt--photo" : ""}" data-anim="fade-up" style="--d:${i * 0.1}s">
         <div class="tt__phone">
-          <video src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} playsinline preload="none" loop></video>
-          <button class="tt__play" aria-label="Lire la vidéo">${icon("play")}</button>
+          ${v.type === "photo"
+            ? `<button class="tt__img" data-lightbox="${esc(v.src)}" data-alt="${esc(v.citation || "Trashtalk")}"><img src="${esc(v.src)}" alt="${esc(v.citation || "Trashtalk")}" loading="lazy"></button>`
+            : `<video src="${esc(v.src)}" ${v.poster ? `poster="${esc(v.poster)}"` : ""} playsinline preload="none" loop></video>
+          <button class="tt__play" aria-label="Lire la vidéo">${icon("play")}</button>`}
           <span class="tt__tag">Trashtalk</span>
         </div>
         ${v.citation ? `<figcaption><q>${esc(v.citation)}</q></figcaption>` : ""}
@@ -414,7 +422,7 @@
         <div class="tt-col__head">
           ${f ? `<span class="tt__av">${photo(f)}</span>` : ""}
           <div><small>Coin ${side === "red" ? "rouge" : "bleu"}</small>${f ? `<a href="${profil(f)}">${esc(fullName(f))}</a>` : "<b>À définir</b>"}</div>
-          <span class="tt-col__count">${vids.length} vidéo${vids.length > 1 ? "s" : ""}</span>
+          <span class="tt-col__count">${ttCountTxt(vids)}</span>
         </div>
         <div class="tt-col__vids ${vids.length > 1 ? "is-multi" : ""}">${vids.length ? vids.map((v, i) => ttCard(v, side, i)).join("") : ttEmpty(side, f)}</div>
       </div>`;
@@ -899,8 +907,7 @@
   /* ---------- TRASHTALK ---------- */
   pages.trashtalk = () => {
     const bouts = FIGHT_CARD.filter((b) => byId(b.rouge) && byId(b.bleu));
-    const n = allVideos().length;
-    $("#tt-count").textContent = `${n} vidéo${n > 1 ? "s" : ""} · ${bouts.length} combats`;
+    $("#tt-count").textContent = `${ttCountTxt(allVideos())} · ${bouts.length} combats`;
     $("#tt-nav").innerHTML = bouts.map((b, i) => `<a href="#tt-${FIGHT_CARD.indexOf(b) + 1}" class="dnav"><span>${pad(i + 1)}</span>${esc(boutTitle(b))}${(b.videos || []).length ? ` <i class="tt-nav__n">${b.videos.length}</i>` : ""}</a>`).join("");
     renderTrashtalk($("#trashtalk"), bouts);
   };

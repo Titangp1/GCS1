@@ -112,6 +112,7 @@ const GALERIE = {
    ceinture     : true = combat pour le titre
    affiche      : image de l'affiche du combat (facultatif)
    videos       : vidéos "Trashtalk" (facultatif) : { combattant, src, poster, citation }
+                  Une photo à la place : { combattant, type: "photo", src, citation }
    Les 2 premiers combats = "Main card", les autres = "Préliminaires".
 */
 const FIGHT_CARD = [
@@ -119,7 +120,7 @@ const FIGHT_CARD = [
     videos: [
       { combattant: "raphael", src: "videos/trashtalk-raphael-1.mp4", poster: "videos/trashtalk-raphael-1.jpg", citation: "Je t'attends mon couz1" },
       { combattant: "raphael", src: "videos/trashtalk-raphael-2.mp4", poster: "videos/trashtalk-raphael-2.jpg", citation: "Je le prendions le manager là, j'ai le sang chaud" },
-      // La vidéo d'Edis arrive : { combattant: "edis", src: "videos/trashtalk-edis.mp4", poster: "videos/trashtalk-edis.jpg", citation: "..." },
+      { combattant: "edis", type: "photo", src: "photos/trashtalk-edis-1.webp", citation: "Bonne nuit Raphaël" },
     ] },
   { titre: "Co-main event", discipline: ["grappling", "muay-thai"], format: "2 × 2 min + 2 × 2 min", categorie: "Poids légers", ceinture: true,  rouge: "cody", bleu: "maxence", affiche: "photos/affiche-cody-maxence.webp" },
   { titre: "Combat 3",      discipline: ["striking", "grappling"],  format: "2 × 2 min + 2 × 2 min", categorie: "Poids libre",  ceinture: false, rouge: "nolan",  bleu: "chaine", affiche: "" },

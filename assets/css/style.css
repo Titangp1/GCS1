@@ -1209,6 +1209,10 @@ body[data-hero] .hdr:not(.is-solid) .progress { opacity: 0; }
   .tt-col__vids .tt { width: min(300px, 100%); }
 }
 
+/* ---------- Trashtalk en photo ---------- */
+.tt__img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; cursor: zoom-in; background: #000; }
+.tt__img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
 /* ---------- Galerie d'entraînement (profil) ---------- */
 .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
 .gal__item { margin: 0; }
