@@ -121,6 +121,7 @@ const FIGHT_CARD = [
       { combattant: "raphael", src: "videos/trashtalk-raphael-1.mp4", poster: "videos/trashtalk-raphael-1.jpg", citation: "Je t'attends mon couz1" },
       { combattant: "raphael", src: "videos/trashtalk-raphael-2.mp4", poster: "videos/trashtalk-raphael-2.jpg", citation: "Je le prendions le manager là, j'ai le sang chaud" },
       { combattant: "edis", type: "photo", src: "photos/trashtalk-edis-1.webp", citation: "Bonne nuit Raphaël" },
+      { combattant: "edis", src: "videos/trashtalk-edis-1.mp4", poster: "videos/trashtalk-edis-1.jpg", citation: "C'est donc ça votre combattant…" },
     ] },
   { titre: "Co-main event", discipline: ["grappling", "muay-thai"], format: "2 × 2 min + 2 × 2 min", categorie: "Poids légers", ceinture: true,  rouge: "cody", bleu: "maxence", affiche: "photos/affiche-cody-maxence.webp" },
   { titre: "Combat 3",      discipline: ["striking", "grappling"],  format: "2 × 2 min + 2 × 2 min", categorie: "Poids libre",  ceinture: false, rouge: "nolan",  bleu: "chaine", affiche: "" },
