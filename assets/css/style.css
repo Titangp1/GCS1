@@ -1177,7 +1177,7 @@ body[data-hero] .hdr:not(.is-solid) .progress { opacity: 0; }
 .tt-col--blue .tt-col__head .tt__av { border-color: #5d8bff; }
 .tt-col__count { margin-left: auto; font-family: var(--cond); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--g4); }
 .tt-col--blue .tt-col__count { margin-left: 0; margin-right: auto; }
-.tt-col__vids { display: flex; gap: 18px; justify-content: center; }
+.tt-col__vids { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
 .tt-col--red .tt-col__vids { justify-content: flex-end; }
 .tt-col--blue .tt-col__vids { justify-content: flex-start; }
 .tt-col__vids .tt { width: min(280px, 100%); }
@@ -1212,6 +1212,8 @@ body[data-hero] .hdr:not(.is-solid) .progress { opacity: 0; }
 /* ---------- Trashtalk en photo ---------- */
 .tt__img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; cursor: zoom-in; background: #000; }
 .tt__img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+/* Vidéo filmée en paysage (paysage: true) : affichée en entier dans le cadre */
+.tt--wide .tt__phone video { object-fit: contain; }
 
 /* ---------- Galerie d'entraînement (profil) ---------- */
 .gal { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }

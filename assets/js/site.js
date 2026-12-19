@@ -400,7 +400,7 @@
     return parts.join(" · ") || "0 vidéo";
   };
   const ttCard = (v, side, i) => `
-      <figure class="tt tt--${side}${v.type === "photo" ? " tt--photo" : ""}" data-anim="fade-up" style="--d:${i * 0.1}s">
+      <figure class="tt tt--${side}${v.type === "photo" ? " tt--photo" : ""}${v.paysage ? " tt--wide" : ""}" data-anim="fade-up" style="--d:${i * 0.1}s">
         <div class="tt__phone">
           ${v.type === "photo"
             ? `<button class="tt__img" data-lightbox="${esc(v.src)}" data-alt="${esc(v.citation || "Trashtalk")}"><img src="${esc(v.src)}" alt="${esc(v.citation || "Trashtalk")}" loading="lazy"></button>`
